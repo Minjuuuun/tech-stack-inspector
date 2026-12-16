@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flipside | Mira Vale, composer</title>
+<meta name="description" content="Listen to three original sound sketches for film, dance and installation. A live portfolio template for composers.">
+<link rel="icon" href="data:,">
+<style>body,html{margin:0;overflow-x:clip}</style><link rel="canonical" href="https://minjuuuun.github.io/tech-stack-inspector/templates/flipside/"></head>
+<body><main class="fs-site"></main>
+<script>
+const demo = {
+    artist: "Mira Vale", title: "Music for\nmoving\npictures.",
+    bio: "I’m Mira, a composer and sound artist. I build scores from field recordings, prepared piano and voice. Send me a rough cut or a few words about your project.",
+    email: "mira@example.com", paper:"#e9edef", ink:"#17212b",
+    a:{title:"Undertow",medium:"Film score",note:"A harbour before dawn. A low pulse traces the movement of water against the hull."},
+    b:{title:"Glass Steps",medium:"Contemporary dance",note:"Brittle, close-miked tones mark the spaces between the dancers’ footfalls."},
+    c:{title:"Long Light",medium:"Installation",note:"A slow arc of overlapping notes follows a band of sunlight across the floor."}
+}
+
+const styleSheet = `
+.fs-site{--paper:#e9edef;--ink:#17212b;--muted:#50606a;--pop:#ed492b;--label:#fbf6ea;--sans:Arial,sans-serif;--serif:"Times New Roman",serif;--small:14px;--text:clamp(16px,1.4cqw,21px);--heading:clamp(3rem,8.25cqw,9.4rem);--line:color-mix(in srgb,var(--ink) 23%,transparent);--shade:rgb(14 23 30 / 23%);--motion:190ms cubic-bezier(.22,1,.36,1);container-type:inline-size;background:var(--paper);color:var(--ink);line-height:1.4;font-family:var(--sans);font-size:var(--small);text-align:left}
+.fs-site *{box-sizing:border-box;min-width:0}
+.fs-site :where(h1,h2,p,figure){margin:0;padding:0}
+.fs-site :where(h1,h2,p,a,button){overflow-wrap:anywhere}
+.fs-site button,.fs-site a{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:44px}
+.fs-site button:focus-visible,.fs-site a:focus-visible,.fs-site input:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.fs-site :where(button,a):hover{text-decoration:underline;text-underline-offset:4px}
+.fs-shell{width:91%;max-width:1680px;margin:auto}
+.fs-header,.fs-head,.fs-nav,.fs-line,.fs-meta,.fs-group,.fs-footer{display:flex;align-items:center;justify-content:space-between}
+.fs-header{padding:clamp(14px,2cqw,36px) 0}
+.fs-head{font-size:var(--text);font-weight:bold;letter-spacing:-.04em;gap:10px}
+.fs-head svg{width:36px;height:36px;flex:none}
+.fs-nav{gap:3cqw}
+.fs-site .fs-contact{border:1px solid var(--line);border-radius:100px;padding:0 20px}
+.fs-site .fs-contact:hover,.fs-site .fs-round:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+.fs-hero{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:1fr auto;align-items:center;padding:4.4cqw 0 7cqw;gap:3cqw 0}
+.fs-site .fs-headline,.fs-site .fs-name{font:400 var(--heading)/.86 var(--serif);letter-spacing:-.043em;white-space:pre-line;overflow-wrap:break-word}
+.fs-art{grid-column:2;grid-row:1/3;position:relative;isolation:isolate;width:100%;aspect-ratio:1.435;transform:rotate(-6deg)}
+.fs-sleeve,.fs-disc{position:absolute;display:block;object-fit:cover;height:94%;width:auto;aspect-ratio:1;top:3%;border-radius:50%;right:1%;box-shadow:0 1px 2px var(--ink),0 6px 8px var(--shade),0 20px 36px var(--shade)}
+.fs-sleeve{height:100%;top:0;left:1.5%;border-radius:2px;box-shadow:0 2px 3px var(--shade),0 10px 12px -4px var(--shade),0 35px 40px -18px var(--shade)}
+.fs-player{width:min(88%,420px)}
+.fs-line{gap:16px}
+.fs-site .fs-play{width:64px;min-height:64px;flex:none;border-radius:100%;background:var(--ink);color:var(--paper);transition:transform var(--motion)}
+.fs-play:hover{transform:scale(1.06)}
+.fs-site .fs-play svg{width:22px;height:22px;fill:currentColor}
+.fs-play[aria-pressed=false] .fs-stop,.fs-play[aria-pressed=true] .fs-start{display:none}
+.fs-seek{position:relative;flex:1;height:54px;display:flex;align-items:center}
+.fs-seek svg{width:100%;height:42px;fill:var(--line);display:block}
+.fs-seek .fs-elapsed{position:absolute;inset:6px 0;fill:var(--ink);clip-path:inset(0 100% 0 0)}
+.fs-seek input{position:absolute;inset:0;margin:0;width:100%;height:100%;background:transparent;appearance:none;cursor:pointer}
+.fs-seek input::-webkit-slider-thumb{appearance:none;width:3px;height:46px;background:var(--ink);border:0}
+.fs-seek input::-moz-range-thumb{width:3px;height:46px;background:var(--ink);border:0}
+.fs-time{font-variant-numeric:tabular-nums}
+.fs-meta{margin-top:14px;gap:10px}
+.fs-meta strong{font-size:var(--text);display:block;letter-spacing:-.035em}
+.fs-group{gap:6px}
+.fs-site .fs-round{border-radius:50%;border:1px solid var(--line);width:44px;height:44px}
+.fs-round svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+.fs-site .fs-caption{color:var(--muted)}
+.fs-site .fs-section{border-top:1px solid var(--ink);padding:24px 0 6cqw;display:grid;grid-template-columns:minmax(0,30fr) minmax(0,70fr);align-items:start}
+.fs-site .fs-section h2{font-size:var(--small);font-weight:normal;padding-top:10px}
+.fs-site .fs-row{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,33%) 24px;gap:12px;padding:15px 0;text-align:left;border-bottom:1px solid var(--line);text-decoration:none}
+.fs-row:first-child{padding-top:0}
+.fs-row:hover b{text-decoration:underline;text-underline-offset:5px}
+.fs-row canvas{width:36px;aspect-ratio:1;display:block}
+.fs-row b{font-size:var(--text);font-weight:500;letter-spacing:-.03em}
+.fs-row[aria-pressed=true] .fs-indicator{background:var(--pop);height:12px;width:12px;border-radius:50%;margin:auto}
+.fs-site .fs-note{margin:26px 0 0;max-width:50ch;line-height:1.5;font-size:var(--text)}
+.fs-site .fs-bio{margin:0 0 22px;max-width:48ch;font-size:var(--text);line-height:1.5}
+.fs-site .fs-mail{font-size:var(--text);border-bottom:1px solid;justify-content:start}
+.fs-footer{border-top:1px solid var(--line);padding:14px 0;gap:12px}
+@container (max-width:760px){
+.fs-shell{width:89%}
+.fs-header{padding:14px 0}
+.fs-head{gap:6px}
+.fs-head svg{width:27px}
+.fs-nav{gap:4cqw}
+.fs-site .fs-contact{padding:0 12px}
+.fs-hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:6cqw 0 10cqw}
+.fs-site .fs-headline{font-size:clamp(44px,14cqw,84px);line-height:.92;white-space:normal;max-width:13ch;text-wrap:balance}
+.fs-art{width:96%;margin:10cqw auto 11cqw}
+.fs-player{width:100%;max-width:none}
+.fs-site .fs-play{width:54px;min-height:54px}
+.fs-meta{margin-top:10px}
+.fs-line{gap:12px}
+.fs-site .fs-section{display:block;padding:22px 0 12cqw}
+.fs-site .fs-section h2{padding:0 0 20px}
+.fs-site .fs-row{grid-template-columns:42px minmax(0,1fr) 24px;gap:0 12px}
+.fs-row canvas{grid-row:1/3;width:42px}
+.fs-row .fs-caption{grid-column:2}
+.fs-indicator{grid-column:3;grid-row:1/3}
+}
+@container (max-width:360px){.fs-site .fs-contact{border:0;padding:0}.fs-nav{gap:10px}.fs-head svg{display:none}}
+@media(prefers-reduced-motion:reduce){.fs-site *{transition:none!important;transform:none!important}}
+`
+const shell = `
+<div class="fs-shell">
+<div class="fs-header">
+<div class="fs-head"><svg viewBox="0 0 36 36" aria-hidden="true" fill="currentColor"><path d="M0 16h3v4H0zm5-6h3v16H5zm5-7h3v30h-3zm5 4h3v22h-3zm5 6h3v10h-3zm5-8h3v26h-3zm5 7h3v12h-3z"/></svg><span class="fs-author"></span></div>
+<nav class="fs-nav" aria-label="Portfolio"><button data-jump=".fs-work">Work</button><button data-jump=".fs-info">About</button><a class="fs-contact">Contact ↗</a></nav>
+</div>
+<div class="fs-hero">
+<h1 class="fs-headline"></h1>
+<figure class="fs-art"><canvas class="fs-disc" width="960" height="960" aria-hidden="true"></canvas><canvas class="fs-sleeve" width="960" height="960" role="img"></canvas></figure>
+<div class="fs-player">
+<div class="fs-line">
+<button class="fs-play" aria-pressed="false" aria-label="Play excerpt"><svg viewBox="0 0 22 22" aria-hidden="true"><path class="fs-start" d="M5 1L21 11L5 21Z"/><path class="fs-stop" d="M4 2H9V20H4ZM13 2H18V20H13Z"/></svg></button>
+<div class="fs-seek"><svg aria-hidden="true" viewBox="0 0 240 48" preserveAspectRatio="none"></svg><svg class="fs-elapsed" aria-hidden="true" viewBox="0 0 240 48" preserveAspectRatio="none"></svg><input type="range" min="0" max="1000" value="0" aria-label="Seek excerpt"></div>
+<span class="fs-time"></span>
+</div>
+<div class="fs-meta"><div aria-live="polite"><strong class="fs-track"></strong><span class="fs-kind fs-caption"></span></div>
+<div class="fs-group"><button class="fs-round" data-next="-1" aria-label="Previous work"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 3L2 10L9 17M2 10H18"/></svg></button>
+<button class="fs-round" data-next="1" aria-label="Next work"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3L18 10L11 17M18 10H2"/></svg></button></div></div>
+</div>
+</div>
+<section class="fs-section fs-work"><h2 tabindex="-1">Selected work</h2><div><div class="fs-list"></div><p class="fs-note" aria-live="polite"></p></div></section>
+<section class="fs-section fs-info"><h2 tabindex="-1">About</h2><div><p class="fs-bio"></p><a class="fs-mail"></a></div></section>
+<div class="fs-footer"><span class="fs-author"></span><button data-jump=".fs-header">Back to top ↑</button></div>
+</div>`
+
+// The same renderer is used in the browser preview and on the Framer canvas.
+function mount(root, props){
+    const el = q => root.querySelector(q)
+    const all = q => Array.from(root.querySelectorAll(q))                 
+    const tracks = ["a","b","c"].map(k=>({...demo[k],...props[k]}))
+    const data = {...demo,...props}
+    const put = (q,t) => all(q).forEach(n=>n.textContent=t)
+    put(".fs-headline",data.title)
+    put(".fs-bio",data.bio)
+    put(".fs-author",data.artist)
+    put(".fs-mail",data.email)
+    root.style.setProperty("--paper",data.paper)
+    root.style.setProperty("--ink",data.ink)
+    all(".fs-contact,.fs-mail").forEach(n=>n.setAttribute("href","mailto:"+data.email.trim()))
+    const play=el(".fs-play"),seek=el("input"),disc=el(".fs-disc"),sleeve=el(".fs-sleeve")
+    const off=new AbortController()
+    const on=(n,event,callback)=>n.addEventListener(event,callback,{signal:off.signal})
+    let playerEvents                
+    const scroll=n=>{
+        const target=n.querySelector("h2,button")
+        if(target) target.focus({preventScroll:true})
+        n.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})
+    }
+    all("[data-jump]").forEach(n=>on(n,"click",()=>scroll(el(n.dataset.jump))))
+    let seed=745
+    const rng=()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296
+    const {sin,cos,PI}=Math
+    const inks=["#ee4e30","#dbe743","#f7ccdc"]
+    const dark=["#1a1516","#153c38","#313a91"]
+    function cover(i,t){
+        const cv=document.createElement("canvas")
+        cv.width=cv.height=960
+        const c=cv.getContext("2d") 
+        c.fillStyle=inks[i];c.fillRect(0,0,960,960)
+        c.fillStyle=dark[i]
+        c.textBaseline="top"
+        c.font="bold 39px Arial";c.fillText(data.artist,42,42,550)
+        c.font="30px Arial";c.textAlign="right";c.fillText(t.medium,915,48,300)
+        c.textAlign="left";c.font="normal 196px 'Times New Roman'"; c.letterSpacing="-10px"
+        c.fillText(t.title,32,105,885)
+        c.letterSpacing="0px"
+        // The three jackets are original contour prints.
+        c.save()
+        if(i===0){
+            for(let y=0;y<139;y++){
+                c.beginPath()
+                for(let x=-8;x<=968;x+=4){
+                    const h=479+y*5.4+117*sin(x*.006-y*.022+.1)+41*sin(x*.009-y*.062)+12*sin(x*.016-y*.086)+3*rng()
+                    c.lineTo(x,h)
+                }
+                c.lineTo(968,1110);c.lineTo(-8,1110);c.closePath()
+                c.fillStyle=dark[i];c.fill()
+                c.strokeStyle=inks[i];c.lineWidth=1+2.5*(1+sin(y*.092));c.stroke()
+            }
+        }else if(i===1){
+            for(let j=0;j<42;j++){c.save();c.translate(480,663);c.rotate(.058*j)
+                c.strokeStyle=dark[i]; c.lineWidth=6;c.strokeRect(-347+j*4,-310+j*4,694-j*8,620-j*8);c.restore()}
+        }else{
+            c.beginPath();c.arc(480,628,313,0,2*PI);c.clip()
+            for(let j=0;j<130;j++) c.fillRect(0,308+j*5,960,3.3+1.7*sin(j*.143))
+        }
+        c.restore()
+        const pixels=c.getImageData(0,0,960,960),p=pixels.data
+        for(let k=0;k<p.length;k+=4){
+            const x=k/4%960,noise=(rng()-.5)*36+(x<20?10*cos(x*.55):0)
+            p[k]+=noise;p[k+1]+=noise;p[k+2]+=noise
+        }
+        c.putImageData(pixels,0,0)
+        return cv
+    }
+    function vinyl(i){
+        const c=disc.getContext("2d")
+        c.save();c.translate(480,480)
+        const circle=(r,f)=>{c.beginPath();c.arc(0,0,r,0,PI*2);c.fillStyle=f;c.fill()}
+        circle(480,"#111317")
+        const g=c.createConicGradient(.35,0,0)
+        ;["#101214","#323439","#101114","#050608","#343834","#15161a","#08080a","#202428","#0c0c0d","#535356","#16171a","#090b0d","#101214"].forEach((color,j)=>g.addColorStop(j/12,color))
+        circle(476,g)
+        for(let r=473;r>173;r-=1.7){
+            c.lineWidth=r%82<4?3:1
+            c.beginPath();c.arc(0,0,r,0,2*PI);c.strokeStyle=r%82<4?"#08090a":"rgba(228,232,237,"+rng()*.26+")";c.stroke()
+        }
+        circle(165,"#161718");circle(150,inks[i]);circle(11,"#101114");circle(8,data.paper)
+        c.restore()
+    }
+    // Self-contained audio examples. Audio is generated locally and only plays on request.
+    function sound(i){
+        const rate=22050,n=rate*16,buf=new ArrayBuffer(44+n*2),v=new DataView(buf)
+        const word=(k,s)=>[...s].forEach((ch,j)=>v.setUint8(k+j,ch.charCodeAt(0)))
+        word(0,"RIFF");v.setUint32(4,36+n*2,true);word(8,"WAVEfmt ")
+        ;[16,1,1,rate,rate*2,2,16].forEach((x,j)=>{const o=[16,20,22,24,28,32,34][j];if([16,24,28].includes(o))v.setUint32(o,x,true);else v.setUint16(o,x,true)})
+        word(36,"data");v.setUint32(40,n*2,true)
+        const notes=[[0,7,14,19,15,14,7,3],[12,19,24,16,14,12,23,19],[0,12,16,7,14,9,16,12]][i]
+        const peaks=new Array(80).fill(0)
+        for(let k=0;k<n;k++){
+            const t=k/rate,d=[.75,.4,1][i],j=Math.floor(t/d),bass=[110,146.83,130.81][i]*PI*2
+            let s=.07*(sin(bass*t/2)+sin(bass*t*.502))
+            for(let m=0;m<5&&m<=j;m++){
+                const z=t-(j-m)*d,pitch=bass*Math.pow(2,notes[(j-m)%8]/12)*z
+                s+=(sin(pitch)+.38*sin(2.002*pitch)+.13*sin(3.01*pitch))*Math.exp(-z*(i===1?3.7:1.8))*Math.min(1,z*42)*.235
+            }
+            s*=Math.min(t*3,1,(16-t)*.65)
+            const a=Math.floor(k*80/n);peaks[a]=Math.max(peaks[a],Math.abs(s))
+            v.setInt16(44+k*2,Math.max(-1,Math.min(s,1))*32766,true)
+        }
+        return {url:URL.createObjectURL(new Blob([buf],{type:"audio/wav"})),peaks}
+    }
+    function bars(peaks){
+        const max=Math.max(.0001,...peaks)
+        all(".fs-seek svg").forEach(n=>{n.replaceChildren();peaks.forEach((x,j)=>{
+            const r=document.createElementNS("http://www.w3.org/2000/svg","rect"),h=Math.max(2,46*x/max)
+            for(const [key,val] of Object.entries({x:j*3,y:24-h/2,width:1.9,height:h}))r.setAttribute(key,String(val))
+            n.appendChild(r)
+        })})
+    }
+    let active=0,audio                 ,internal="",rotation=0
+    const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")
+    function progress(){
+        if(!audio.duration)return
+        const ratio=audio.currentTime/audio.duration
+        seek.value=1000*ratio
+        seek.setAttribute("aria-valuetext",fmt(audio.currentTime)+" of "+fmt(audio.duration))
+        put(".fs-time",fmt(Math.ceil(audio.duration-audio.currentTime)))
+        el(".fs-elapsed").style.clipPath="inset(0 "+100*(1-ratio)+"% 0 0)"
+    }
+    function state(running){
+        play.setAttribute("aria-pressed",String(running))
+        play.setAttribute("aria-label",running?"Pause excerpt":"Play excerpt")
+        cancelAnimationFrame(rotation)
+        const turn=()=>{disc.style.transform="rotate("+audio.currentTime*65+"deg)";rotation=requestAnimationFrame(turn)}
+        if(running&&!matchMedia("(prefers-reduced-motion: reduce)").matches)turn()
+    }
+    function release(){
+        if(audio){playerEvents.abort();audio.pause();audio.removeAttribute("src");audio.load()}
+        if(internal) URL.revokeObjectURL(internal)
+        internal=""
+    }
+    function start(){
+        const current=audio
+        current.play().catch(()=>{if(audio===current&&!off.signal.aborted){state(false);put(".fs-kind","Audio unavailable")}})
+    }
+    function show(i,resume=false){
+        active=i
+        const t=tracks[i]
+        sleeve.getContext("2d").drawImage(covers[i],0,0)
+        sleeve.setAttribute("aria-label",t.title+" record sleeve")
+        vinyl(i)
+        put(".fs-track",t.title);put(".fs-kind",t.medium);put(".fs-note",t.note)
+        all(".fs-row").forEach((n,j)=>n.setAttribute("aria-pressed",String(i===j)))
+        release()
+        audio=new Audio()
+        const current=audio
+        playerEvents=new AbortController()
+        const watch=(type,fn)=>current.addEventListener(type,()=>{if(current===audio)fn()},{signal:playerEvents.signal})
+        watch("loadedmetadata",progress);watch("timeupdate",progress)
+        watch("play",()=>state(true));watch("pause",()=>state(false))
+        watch("ended",()=>{audio.currentTime=0;progress();state(false)})
+        watch("error",()=>{put(".fs-kind","Audio unavailable");state(false)})
+        state(false);seek.value=0;seek.setAttribute("aria-valuetext","Start")
+        el(".fs-elapsed").style.clipPath="inset(0 100% 0 0)"
+        audio.preload="metadata"
+        if(t.audio){
+            bars(new Array(80).fill(.5))
+            put(".fs-time","–:––");audio.src=t.audio
+        }else{
+            const sample=sound(i);bars(sample.peaks);put(".fs-time","0:16")
+            internal=sample.url;audio.src=internal
+        }
+        if(resume)start()
+    }
+    const covers=tracks.map((t,i)=>{
+        const cv=cover(i,t)
+        const row=document.createElement("button")
+        row.className="fs-row"
+        row.innerHTML='<canvas width="96" height="96" aria-hidden="true"></canvas><b></b><span class="fs-caption"></span><span class="fs-indicator"></span>'
+        const ctx=row.querySelector("canvas") .getContext("2d") 
+        ctx.drawImage(cv,0,0,96,96)
+        row.querySelector("b") .textContent=t.title
+        row.querySelector("span") .textContent=t.medium
+        el(".fs-list").appendChild(row)
+        on(row,"click",()=>{if(i!==active)show(i,!audio.paused);scroll(el(".fs-hero"))})
+        if(t.art){
+            const im=new Image()
+            on(im,"load",()=>{
+                const s=Math.min(im.width,im.height)
+                cv.getContext("2d") .drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,960,960)
+                ctx.drawImage(cv,0,0,96,96)
+                if(i===active)sleeve.getContext("2d").drawImage(cv,0,0)
+            })
+            im.src=t.art
+        }
+        return cv
+    })
+    on(play,"click",()=>audio.paused?start():audio.pause())
+    on(seek,"input",()=>{if(audio.duration){audio.currentTime=audio.duration*seek.value/1000;progress()}})
+    all("[data-next]").forEach(n=>on(n,"click",()=>show((active+Number(n.dataset.next)+3)%3,!audio.paused)))
+    show(0)
+    return ()=>{off.abort();cancelAnimationFrame(rotation);release();el(".fs-list")?.replaceChildren()}
+}
+
+
+const site = document.querySelector(".fs-site")
+site.innerHTML = "<style>"+styleSheet+"</style>"+shell
+mount(site,demo)
+</script><footer style="text-align:center;padding:25px;font:16px system-ui"><a href="../">More previews</a>　<a href="https://kdataworks.gumroad.com/l/uggciv?utm_source=github_pages&amp;utm_medium=preview&amp;utm_campaign=flipside">Flipside code edition on Gumroad</a></footer></body></html>

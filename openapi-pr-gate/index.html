@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAPI PR Guard | Free JSON breaking change checker</title><meta name="description" content="Compare two OpenAPI JSON files locally. Preview three generated migration notes for a breaking API change."><link rel="canonical" href="https://minjuuuun.github.io/tech-stack-inspector/openapi-pr-gate/"><style>
+:root{--bg:#f6f9fc;--ink:#13283b;--soft:#dfeaf3;--sub:#405b70;--link:#0054ba;--paper:#fff;--sans:'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,monospace;--sm:14px;--body:18px;--head:clamp(38px,6vw,80px)}
+*{box-sizing:border-box;min-width:0}html,body{overflow-x:clip}body{margin:0 auto;padding:0 5% 64px;max-width:1180px;color:var(--ink);background:var(--bg);font:var(--body)/1.5 var(--sans);overflow-wrap:anywhere}a{color:var(--link);text-underline-offset:4px}a:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:4px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 0;border-bottom:1px solid var(--soft)}nav,small,pre{font-size:var(--sm)}h1{font-size:var(--head);letter-spacing:-.048em;line-height:1.01;margin:.58em 0 .25em;text-wrap:balance}h2{font-size:var(--body);margin:2em 0 .4em}p{color:var(--sub);max-width:66ch;margin:.7em 0 1.1em}pre{font-family:var(--mono);white-space:pre-wrap;color:var(--paper);background:var(--ink);padding:22px;line-height:1.8}.cta{background:var(--link);color:var(--paper);display:inline-block;text-decoration:none;padding:12px 18px;font-weight:600}.panel{background:var(--soft);padding:14px 20px;margin:22px 0}.panel .row{border-color:var(--paper)}[hidden]{display:none}input{font:inherit;width:100%;padding:12px;border:1px solid var(--sub)}img{display:block;width:100%;height:auto}.product{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:5%;align-items:center;border-top:1px solid var(--soft);padding:28px 0}.product h2{margin:0}.product p{margin:.7em 0}.row strong{max-width:48ch}footer{margin-top:40px}summary{cursor:pointer}details{margin-top:16px}
+@media(max-width:680px){.product{display:block}.product h2{margin-top:18px}pre{padding:14px}.row{gap:5px}.row small{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none;transition:none}}</style></head><body><main><nav><b>OpenAPI PR Guard</b><a href="#install">Run locally</a></nav>
+<h1>Will this API change break a client?</h1><p>Compare two OpenAPI contracts on your machine. See which fields disappeared, which types changed and which parameters became required.</p>
+<a class="cta" download href="openapi-pr-guard.zip">Download free CLI</a>
+<pre>POST /v1/charges    200 OK
+− amount            integer
++ amount            string
+− receipt_url       string
+                         2 breaking changes</pre>
+<h2>Read a generated migration note</h2><a class="row" href="stripe-style.html"><strong>Payment response</strong><small>amount changed type, receipt_url removed</small></a><a class="row" href="webhook.html"><strong>Webhook event</strong><small>invoice.failed removed</small></a><a class="row" href="b2b-rest.html"><strong>B2B export</strong><small>tenant required, export removed</small></a>
+<h2 id="install">Run the payment example with Node.js 20+</h2>
+<pre>unzip openapi-pr-guard.zip
+cd free-cli
+node cli.mjs tests/stripe-style/old.json tests/stripe-style/new.json</pre>
+<p>Exit 1 is expected here. Exit 0 means no covered changes. Exit 2 means invalid input. Append --json for structured output. Use validated OpenAPI 3.0 or 3.1 JSON. Bundle external references and flatten composed schemas first.</p>
+<details><summary>Verify the MIT download</summary><p>SHA-256 919b6375f22a8b187594fb797af5d3d30a82ca84f840e10d55273fbdee6b729d</p></details>
+<h2>OpenAPI PR Gate Kit</h2><p>Planned at $29 per organization. Includes a GitHub Actions check, migration notes and partner email drafts. Enforcing the check requires branch protection. Sales are closed.</p>
+<a href="https://github.com/Minjuuuun/tech-stack-inspector/issues/new?title=OpenAPI%20PR%20Gate%20release%20interest">Request a release update on GitHub</a><p>Issues are public. Leave out email addresses and API files. Follow the issue to receive replies.</p></main></body></html>

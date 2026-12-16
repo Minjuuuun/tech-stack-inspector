@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AetherOps | Agent tracing</title>
+<meta name="description" content="Explore a sample agent trace.">
+<link rel="icon" href="data:,">
+<style>body,html{margin:0;overflow-x:clip}</style><link rel="canonical" href="https://minjuuuun.github.io/tech-stack-inspector/templates/aetherops/"></head>
+<body><main class="ao"></main>
+<script>
+const demo={brand:"AetherOps",headline:"See inside\nevery agent.",intro:"Trace each model call, tool and retry in one timeline. Find the step that slowed your AI agent down.",email:"hello@example.com",accent:"#fb6433",price:39}
+const styleSheet=`
+.ao{--paper:#f6f7f4;--ink:#111e30;--muted:#51606d;--line:#cdd4d5;--white:#fff;--hot:#aa3913;--accent:#fb6433;--font:"Helvetica Neue",Arial,sans-serif;--mono:"SFMono-Regular",Consolas,monospace;--small:14px;--body:clamp(17px,1.45vw,21px);--ease:180ms cubic-bezier(.22,1,.36,1);background:var(--paper);color:var(--ink);font:var(--small)/1.5 var(--font);container-type:inline-size;overflow-wrap:break-word}
+.ao *{box-sizing:border-box;min-width:0}
+.ao .wrap{width:88%;max-width:1400px;margin:auto}
+.ao :is(h1,h2,p,figure){margin:0}
+.ao :where(a,button,summary){color:inherit;cursor:pointer;font:inherit;text-decoration:none}
+.ao button{padding:0;border:0;background:none}
+.ao :focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+.ao :where(header,footer,nav,.flex,.logo,figcaption){display:flex;align-items:center;justify-content:space-between;gap:22px}
+.ao header,.ao footer{padding:24px 0}
+.ao header{border-bottom:1px solid var(--line)}
+.ao .logo{font-size:22px;font-weight:650;letter-spacing:-.055em;gap:9px}
+.ao nav{gap:34px}
+.ao nav button:hover,.ao summary:hover,.ao footer button:hover{color:var(--hot)}
+.ao .btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:13px 21px;background:var(--ink);color:var(--white);border-radius:7px;font-weight:550;transition:transform var(--ease)}
+.ao .btn:hover{transform:translateY(-2px)}
+.ao header .btn{padding:9px 16px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.ao .hero{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;padding:clamp(45px,6cqw,95px) 0}
+.ao h1,.ao h2{font-size:min(7.05cqw,114px);font-weight:500;letter-spacing:-.063em;line-height:.97;white-space:pre-line}
+.ao h2{font-size:clamp(34px,4.1cqw,68px);letter-spacing:-.06em;line-height:1.06}
+.ao p{font-size:var(--body);color:var(--muted);max-width:37ch;letter-spacing:-.015em;line-height:1.5;margin:26px 0 32px}
+.ao .actions{justify-content:flex-start;gap:26px}
+.ao .link{text-decoration:underline;text-underline-offset:5px}
+.ao figure{position:relative}
+.ao canvas{width:100%;display:block;aspect-ratio:1.38;cursor:crosshair}
+.ao figcaption,.ao .readout{font:13px/1.5 var(--mono);color:var(--muted)}
+.ao .readout{position:absolute;top:0;right:0;text-align:right}
+.ao .readout strong{color:var(--ink)}
+.ao figcaption{gap:12px}
+.ao input{accent-color:var(--hot);flex:1;cursor:pointer}
+.ao .part{border-top:1px solid var(--line);padding:64px 0;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:6%}
+.ao .row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) 78px;align-items:center;gap:18px;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
+.ao .row b{font:13px var(--mono);text-align:right}
+.ao .row i{background:var(--line);height:8px}
+.ao .row i:before{content:'';display:block;margin-left:var(--start);width:var(--size);height:100%;background:var(--ink)}
+.ao .row[aria-pressed=true] i:before,.ao .row:hover i:before{background:var(--accent)}
+.ao .row[aria-pressed=true]{color:var(--hot);font-weight:bold}
+.ao .note{max-width:50ch;margin-bottom:0}
+.ao .terms{justify-content:flex-start;gap:5px;margin-top:24px}
+.ao .terms button{border-radius:6px;padding:7px 12px}
+.ao .terms [aria-pressed=true]{background:var(--ink);color:var(--white)}
+.ao .plan{padding-bottom:26px}
+.ao .plan+.plan,.ao details,.ao footer{padding-top:24px;border-top:1px solid var(--line)}
+.ao .plan b,.ao summary{font-size:var(--body);font-weight:500}
+.ao .plan p,.ao details p{font-size:16px;margin:8px 0;max-width:60ch}
+.ao details{padding:20px 0}
+.ao summary{list-style:none}
+.ao summary:after{content:'+';float:right}
+.ao details[open] summary:after{content:'−'}
+@container(max-width:850px){
+.ao .wrap header nav{display:none}
+.ao .hero,.ao .part{grid-template-columns:minmax(0,1fr);gap:34px;padding:40px 0}
+.ao h1{font-size:13.6cqw}
+.ao p{margin:20px 0 24px}
+.ao .readout,.ao figcaption{font-size:11px}
+.ao .plan{flex-wrap:wrap;gap:10px}
+.ao .actions{gap:17px}
+.ao .row{gap:10px}
+.ao header .btn{padding:8px 10px}
+.ao .logo{font-size:19px}
+.ao .btn{padding:12px 15px}
+.ao header{padding:18px 0}
+}
+@media(prefers-reduced-motion:reduce){.ao *{transition:none!important}}
+`
+const shell=`<div class="wrap">
+<header><div class="logo"><svg aria-hidden="true" width="30" height="28" viewBox="0 0 30 28" fill="currentColor"><path d="M0 26 12 2h6L6 26zm9 0 10.5-21L23 12l-7 14zm9 0 6.5-11L30 26z"/></svg><span data-field="brand"></span></div>
+<nav><button data-go="trace">Trace explorer</button><button data-go="plans">Pricing</button><button data-go="faq">FAQ</button></nav><a class="btn contact">Book a demo</a></header>
+<section class="hero"><div><h1 data-field="headline"></h1><p data-field="intro"></p>
+<div class="flex actions"><button class="btn" data-go="trace"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h4l2-6 4 12 2-6h4"/></svg>Explore trace</button><button class="link" data-go="plans">View pricing</button></div></div>
+<figure><div class="readout">Sample trace / 048<br><strong></strong></div><canvas aria-label="Latency landscape for a sample support agent. Use the slider to inspect each stage."></canvas>
+<figcaption>Request<input aria-label="Trace stage" type="range" min="0" max="3" value="2" step="1">Response</figcaption></figure></section>
+<section class="part trace"><div><h2>Where did the<br>time go?</h2><p>A support agent took 1.28 seconds to answer a billing question. Select a step to inspect the delay.</p></div><div><div class="steps"></div><p class="note" aria-live="polite"></p></div></section>
+<section class="part plans"><div><h2>Pricing</h2><div class="flex terms"><button aria-pressed="true">Monthly</button><button aria-pressed="false">Yearly</button></div></div>
+<div><div class="flex plan"><div><b>Sandbox</b><p>One developer, 1,000 traces per month.</p></div><button class="link" data-go="trace">Try sample</button></div>
+<div class="flex plan"><div><b class="cost"></b><p>Five seats and 50,000 traces per month.</p></div><a class="contact btn">Contact sales</a></div></div></section>
+<section class="part faq"><h2>Questions</h2><div>
+<details><summary>What counts as a trace?</summary><p>One request from start to finish, including every model call, tool invocation and retry along the way.</p></details>
+<details><summary>Can I keep prompt text private?</summary><p>Send timing data and step names only. Leave prompts, user identifiers and model responses out of your exporter.</p></details>
+<details><summary>What happens at the monthly limit?</summary><p>New traces pause until your next billing cycle. Your team can still inspect earlier requests.</p></details>
+</div></section>
+<footer><b data-field="brand"></b><button data-go="hero">Back to top ↑</button></footer></div>`
+const stages=[
+ ["Route",80,"The router identified a billing question and sent it to the account agent."],
+ ["Retrieve",240,"The agent found the invoice and checked which plan was active on the billing date."],
+ ["Generate",800,"The model spent 800 ms writing the reply. That’s 62.5% of the total. Try a shorter response and compare the next trace."],
+ ["Validate",160,"The final check matched the quoted amount to the invoice before returning the answer."]]
+function mount(root,props){
+ const d={...demo,...props},q=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s))                 
+ root.style.setProperty('--accent',d.accent)
+ all('[data-field]').forEach(n=>n.textContent=d[n.dataset.field ])
+ all('.contact').forEach(n=>n.setAttribute('href','mailto:'+d.email+'?subject='+encodeURIComponent(d.brand+' / '+n.textContent)))
+ all('[data-go]').forEach(n=>n.onclick=()=>q('.'+n.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}))
+ const terms=all('.terms button')
+ function bill(i){terms.forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));q('.cost').textContent='Team / $'+(i?10*d.price+' per year':d.price+' per month')}
+ terms.forEach((n,i)=>n.onclick=()=>bill(i));bill(0)
+ const c=q('canvas'),g=c.getContext('2d'),slider=q('input')
+ let selected=2
+ function draw(){
+ const scale=Math.min(3,devicePixelRatio||1)*c.clientWidth/720
+ if(!scale)return
+ c.width=Math.round(720*scale);c.height=Math.round(522*scale);g.scale(scale,scale)
+ const css=getComputedStyle(root),color=k=>css.getPropertyValue('--'+k).trim(),ink=color('ink'),paper=color('paper')
+ const peaks=[.12,.34,.59,.85]
+ function point(x,y){
+ const hill=(a,b,w,h)=>Math.exp(-(((x-a)/w)**2+((y-b)/h)**2))
+ const z=74*hill(.12,.44,.115,.25)+145*hill(.34,.58,.13,.32)+260*hill(.59,.44,.145,.28)+111*hill(.85,.53,.12,.33)+12*Math.sin(x*16+y*7)*Math.sin(y*3.14)
+ return [12+552*x+142*y,299-107*x+198*y-z]
+ }
+ g.lineWidth=1.25
+ for(let j=0;j<=86;j++){
+ const y=j/86,path=new Path2D()
+ for(let i=0;i<=200;i++){const [x,v]=point(i/200,y);if(!i)path.moveTo(x,v);else path.lineTo(x,v)}
+ g.strokeStyle=ink;g.globalAlpha=.6+.4*y
+ const fill=new Path2D(path);fill.lineTo(564+142*y,204+198*y);fill.lineTo(12+142*y,310+198*y);fill.closePath();g.fillStyle=paper;g.globalAlpha=1;g.fill(fill);g.globalAlpha=.55+.45*y;g.stroke(path);g.globalAlpha=1
+ const a=peaks[selected],ridge=new Path2D()
+ for(let i=0;i<=50;i++){const [x,v]=point(a-.093+i*.00372,y);if(!i)ridge.moveTo(x,v);else ridge.lineTo(x,v)}
+ g.strokeStyle=d.accent;g.lineWidth=1.75;g.stroke(ridge);g.lineWidth=1.25
+ }
+ const [x,v]=point(peaks[selected],[.44,.58,.44,.53][selected])
+ g.fillStyle=ink;g.beginPath();g.arc(x,v,6,0,Math.PI*2);g.fill()
+ g.beginPath();g.moveTo(x,v);g.lineTo(x,v-28);g.strokeStyle=ink;g.stroke()
+ g.font='500 16px '+color('mono');g.textAlign='center';g.fillText(stages[selected][1]+' ms',x,v-35)
+ }
+ function select(i){
+ selected=i;slider.value=i;slider.setAttribute('aria-valuetext',stages[i][0]+' '+stages[i][1]+' milliseconds')
+ q('.readout strong').textContent=stages[i][0]+' / '+stages[i][1]+' ms'
+ q('.note').textContent=stages[i][2]
+ all('.row').forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)));draw()
+ }
+ let elapsed=0
+ q('.steps').replaceChildren()
+ stages.forEach(([name,ms],i)=>{
+ const n=document.createElement('button');n.className='row';n.innerHTML='<span></span><i></i><b></b>'
+ n.firstChild .textContent=String(name);n.lastChild .textContent=ms+' ms'
+ n.style.setProperty('--start',elapsed/12.8+'%');n.style.setProperty('--size',Number(ms)/12.8+'%')
+ elapsed+=Number(ms);n.onclick=()=>select(i);q('.steps').append(n)
+ })
+ slider.oninput=()=>select(+slider.value)
+ c.onclick=e=>select(Math.max(0,Math.min(3,Math.floor((e.offsetX/c.clientWidth-.1)*5))))
+ const observer=new ResizeObserver(draw);observer.observe(c);select(2)
+ return ()=>observer.disconnect()
+}
+
+const site = document.querySelector(".ao")
+site.innerHTML = "<style>"+styleSheet+"</style>"+shell
+mount(site,demo)
+</script><footer style="text-align:center;padding:25px;font:16px system-ui"><a href="../">More previews</a>　<a href="https://kdataworks.gumroad.com/l/luqxnk?utm_source=github_pages&amp;utm_medium=preview&amp;utm_campaign=aetherops">AetherOps code edition on Gumroad</a></footer></body></html>

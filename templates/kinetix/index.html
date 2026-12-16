@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinetix | Release workspace</title>
+<meta name="description" content="Turn commits into release notes.">
+<link rel="icon" href="data:,">
+<style>body,html{margin:0;overflow-x:clip}</style><link rel="canonical" href="https://minjuuuun.github.io/tech-stack-inspector/templates/kinetix/"></head>
+<body><main class="kx"></main>
+<script>
+const demo={brand:"Kinetix",headline:"From commit\nto changelog.",intro:"Turn merged pull requests into release notes with AI. Edit the draft, flag breaking changes and publish in one place.",accent:"#ff5524",monthly:15,annual:144}
+const releases=[
+ ["v1.4.0","Dec 12, 2026","Shipped","Release drafts from pull requests","Select a milestone to group merged changes by feature. Edit each summary before it goes public."],
+ ["v1.3.1","Dec 05, 2026","Beta","Tone matching","Pick a previous post as a writing sample. Compare the new draft with the original in a split view."],
+ ["v1.3.0","Nov 21, 2026","Breaking","Webhook payload update","Replace release.text with release.markdown in your webhook consumer before upgrading."],
+ ["v1.2.0","Nov 08, 2026","Shipped","Private previews","Invite a reviewer to check a draft before the release goes live."]
+]
+const ideas=[["sync","GitLab sync","In progress"],["locale","Multilingual drafts","Planned"],["rss","RSS feeds per project","Exploring"]]
+const styleSheet=`
+.kx{--paper:#f7f8f4;--ink:#141716;--gray:#505550;--rule:#c5cac4;--signal:#ff5524;--sans:"Helvetica Neue",Arial,sans-serif;--mono:Menlo,Consolas,monospace}
+.kx{container-type:inline-size;background:var(--paper);color:var(--ink);font:17px/1.45 var(--sans);text-align:left;overflow-wrap:anywhere}
+.kx *{box-sizing:border-box;min-width:0}
+.kx article{width:88%;max-width:1408px;margin:auto}
+.kx :is(header,nav,footer,aside,form,.tabs,.word){display:flex;align-items:center;gap:20px}
+.kx :is(header,footer,aside){justify-content:space-between;flex-wrap:wrap;padding:24px 0}
+.kx :is(header,aside,footer,section){border-top:1px solid var(--ink)}
+.kx header{border:0;border-bottom:1px solid var(--ink)}
+.kx button,.kx input,.kx nav,.kx footer{font:500 15px/1.4 var(--sans)}
+.kx button,.kx input{border:1px solid var(--rule);padding:11px 17px;background:transparent;color:inherit;border-radius:3px}
+.kx button{cursor:pointer;transition:transform .18s cubic-bezier(.22,1,.36,1)}
+.kx button:hover{border-color:var(--ink);transform:translateY(-1px)}
+.kx button[aria-pressed=true],.kx .join{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.kx .word{gap:10px;font:bold 27px/1 var(--sans);letter-spacing:-.045em}
+.kx .word:before{content:"";width:32px;height:26px;background:repeating-linear-gradient(0deg,var(--signal) 0 7px,transparent 7px 9px);transform:skew(-24deg);margin:0 5px}
+.kx nav button,.kx footer button{border:none;padding:8px 0}
+.kx nav button:hover,.kx footer button:hover{text-decoration:underline}
+.kx .hero{display:grid;grid-template-columns:48% 50%;gap:2%;align-items:center;padding:5cqw 0}
+.kx h1,.kx h2,.kx h3,.kx p,.kx figure{margin:0}
+.kx h1{white-space:pre-line;font:500 min(6.55cqw,105px)/.96 var(--sans);letter-spacing:-.05em}
+.kx h2{font:500 clamp(34px,4cqw,64px)/1 var(--sans);letter-spacing:-.045em}
+.kx h3{font:500 24px/1.2 var(--sans);letter-spacing:-.04em}
+.kx p{color:var(--gray);max-width:54ch;margin-top:9px}
+.kx .intro{font-size:clamp(17px,1.4cqw,21px);max-width:40ch;margin:26px 0 32px}
+.kx form{gap:6px;max-width:480px}
+.kx input{flex:1;border-color:var(--gray);font-size:16px}
+.kx small,.kx time,.kx figcaption,.kx .tag,.kx .vote{font:13px/1.5 var(--mono);color:var(--gray)}
+.kx small{display:block;margin-top:10px}
+.kx svg{width:100%;display:block}
+.kx figcaption{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--rule)}
+.kx aside{padding:36px 0}
+.kx .tabs{gap:4px;flex-wrap:wrap}
+.kx .tabs button{border-color:transparent}
+.kx .entry,.kx .idea,.kx .plan{border-top:1px solid var(--rule);display:grid;grid-template-columns:22% 17% 61%;padding:26px 0}
+.kx time{position:relative;padding-left:22px}
+.kx time:before{content:"";position:absolute;left:0;top:5px;background:var(--signal);width:10px;height:10px}
+.kx time:after{content:"";position:absolute;left:4px;top:18px;bottom:-54px;border-left:1px solid var(--rule)}
+.kx .entry:last-child time:after{display:none}
+.kx .idea,.kx .plan{grid-template-columns:25% 1fr auto;align-items:center;gap:14px}
+.kx .plan strong{font-size:32px;letter-spacing:-.05em}
+.kx :focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+@container (max-width:940px){.kx .hero{grid-template-columns:1fr;gap:28px;padding:56px 0}.kx h1{font-size:11cqw}.kx figure{max-width:550px;margin:auto}.kx .intro{max-width:49ch}.kx aside{gap:16px}.kx nav{gap:14px}}
+@container (max-width:690px){.kx nav{order:3;width:100%;justify-content:space-between}.kx header{gap:14px;padding:18px 0 8px}.kx .hero{padding:38px 0 18px}.kx h1{font-size:13.4cqw}.kx button{padding:10px}.kx .tabs button{padding:9px 7px;font-size:14px}.kx .entry,.kx .idea,.kx .plan{grid-template-columns:1fr auto;gap:12px}.kx .entry div,.kx .plan p{grid-column:1/-1}.kx time:after{display:none}.kx time br{display:none}.kx .idea h3,.kx .plan strong{grid-row:2}.kx .vote,.kx .plan strong{grid-column:2}.kx .plan strong{grid-row:1}.kx .idea h3{grid-column:1}.kx .vote{grid-row:1/3}.kx h3{font-size:21px}.kx aside{padding:26px 0}.kx form{flex-wrap:wrap}.kx input{min-width:145px;padding:11px}.kx .word{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.kx button,.kx button:hover{transition:none;transform:none}}
+`
+function artwork(){
+ let paths=""
+ for(let i=0;i<19;i++){
+  const x=310+94*Math.sin(i*Math.PI/9),y=122+i*16
+  const a=i<6?"var(--signal)":i<12?"var(--paper)":"var(--ink)"
+  paths+='<path transform="translate('+x+' '+y+')" d="M-202 0 0 -100 202 0 0 100Z" fill="'+a+'" stroke="'+(i>=12?'var(--paper)':'var(--ink)')+'" stroke-width="1.5"/>'
+ }
+ return '<svg viewBox="0 0 620 540" aria-hidden="true">'+paths+'</svg>'
+}
+const shell=`<article><header><div class="word"></div><nav><button data-go=".log">Changelog</button><button data-go=".road">Roadmap</button><button data-go=".pricing">Pricing</button></nav><button data-go="input">Early access ↗</button></header>
+<div class="hero"><div><h1></h1><p class="intro"></p><form><input aria-label="Email address" required type="email" autocomplete="email" placeholder="you@studio.com"><button class="join">Join waitlist ↗</button></form><small role="status">Demo only. Saved in this browser.</small></div>
+<figure>${artwork()}<figcaption><span>01 / Merge</span><span>02 / Edit</span><span>03 / Ship</span></figcaption></figure></div>
+<section class="log"><aside><h2>Changelog</h2><div class="tabs" aria-label="Release type"></div></aside><div class="entries" aria-live="polite"></div></section>
+<section class="road"><aside><h2>Roadmap</h2><div class="tabs" aria-label="Project status"></div></aside><small class="hint">Votes stay on this device.</small><div class="ideas"></div></section>
+<section class="pricing"><aside><h2>Pricing</h2><div class="tabs" aria-label="Billing period"></div></aside><div class="plan"><h3>Solo</h3><p>One repository and public notes</p><strong>$0</strong></div><div class="plan"><h3>Studio</h3><p>Unlimited repositories, AI drafts and private reviews</p><strong aria-live="polite"></strong></div></section>
+<footer><span></span><button data-go="input">Join waitlist ↑</button></footer></article>`
+function mount(root            ,props                     ){
+ const p={...demo,...props}
+ const q=(s       )=>root.querySelector             (s) 
+ root.style.setProperty('--signal',p.accent)
+ q('.word').textContent=q('footer span').textContent=p.brand
+ q('h1').textContent=p.headline
+ q('.intro').textContent=p.intro
+ root.querySelectorAll                   ('[data-go]').forEach(b=>b.onclick=()=>{
+  const target=q(b.dataset.go )
+  target.scrollIntoView({block:'start'})
+  if(target.tagName==='INPUT')target.focus()
+ })
+ const key='kx:'+p.brand+':'
+ const input=q('input')                    
+ q('form').onsubmit=e=>{
+  e.preventDefault()
+  const email=input.value.trim().toLowerCase()
+  const notice=q('[role=status]')
+  try{
+   const list         =JSON.parse(localStorage.getItem(key+'waitlist')||'[]')
+   if(list.includes(email)){notice.textContent='Already on this browser’s list.';return}
+   localStorage.setItem(key+'waitlist',JSON.stringify([...list,email]))
+   notice.textContent='Saved locally. No email was sent.'
+   input.value=''
+  }catch{notice.textContent='Storage unavailable. Enable site storage and try again.'}
+ }
+ function tabs(section       ,options         ,render                     ){
+  const group=q(section+' .tabs')
+  group.replaceChildren()
+  const buttons=options.map(label=>{
+   const b=document.createElement('button')
+   b.textContent=label
+   b.onclick=()=>{buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)));render(label)}
+   group.append(b)
+   return b
+  })
+  buttons[0].click()
+ }
+ tabs('.log',['All','Shipped','Beta','Breaking'],filter=>{
+  q('.entries').innerHTML=releases.filter(r=>filter==='All'||r[2]===filter).map(([v,d,type,title,body])=>
+   `<div class="entry"><time>${v} <br>${d}</time><span class="tag">${type}</span><div><h3>${title}</h3><p>${body}</p></div></div>`).join('')
+ })
+ tabs('.road',['All','In progress','Planned','Exploring'],filter=>{
+  const grid=q('.ideas')
+  grid.replaceChildren()
+  for(const [id,title,state] of ideas){
+   if(filter!=='All'&&filter!==state)continue
+   const row=document.createElement('div')
+   row.className='idea'
+   row.innerHTML='<span class="tag"></span><h3></h3><button class="vote"></button>'
+   row.children[0].textContent=state
+   row.children[1].textContent=title
+   const b=row.querySelector('button') 
+   const k=key+'vote:'+id
+   let voted=false
+   const paint=()=>{b.setAttribute('aria-pressed',String(voted));b.textContent=voted?'✓ Voted 1':'↑ Vote 0'}
+   const fail=()=>{q('.hint').textContent='Storage unavailable. Vote cannot be saved.'}
+   try{voted=localStorage.getItem(k)==='1'}catch{fail()}
+   b.onclick=()=>{try{localStorage.setItem(k,voted?'0':'1');voted=!voted;paint()}catch{fail()}}
+   paint()
+   grid.append(row)
+  }
+ })
+ tabs('.pricing',['Monthly','Annual'],value=>{
+  q('.plan:last-child strong').textContent=value==='Monthly'?'$'+p.monthly+' / mo':'$'+p.annual+' / yr'
+ })
+}
+
+const site = document.querySelector(".kx")
+site.innerHTML = "<style>"+styleSheet+"</style>"+shell
+mount(site,demo)
+</script><footer style="text-align:center;padding:25px;font:16px system-ui"><a href="../">More previews</a>　<a href="https://kdataworks.gumroad.com/l/wgpyhm?utm_source=github_pages&amp;utm_medium=preview&amp;utm_campaign=kinetix">Kinetix code edition on Gumroad</a></footer></body></html>
