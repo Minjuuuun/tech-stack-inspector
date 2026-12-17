@@ -32,6 +32,7 @@ main{display:block;margin:14px 0 32px}figure{position:static;margin-bottom:12px}
 #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}#grid button{font-size:var(--sm)}#grid small{margin-right:6px}
 footer{justify-content:flex-start}footer .cta{order:-1}footer span{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none}}
+</style><style>.trust{margin:44px auto 0;background:#e7f0fa;color:#13283b;padding:22px;font:16px/1.6 system-ui;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}.trust a{color:#004eaa;text-decoration:underline}.trust button,.rssbutton{cursor:pointer;font:inherit;background:#0054ba;color:white;padding:7px 12px;border:0;margin:4px}.trust input{max-width:100%;box-sizing:border-box}
 </style></head>
 <body><header><h1 lang="en">Architectural drawing tools</h1><p>건축 도면 36종<br><span>SVG / PNG<br>3000 px</span></p></header>
 <nav aria-label="분류"><div><button data-set="">전체 36</button><button data-set="A">해치 12</button><button data-set="B">방위·축척 12</button><button data-set="C">도면 기호 12</button></div><a href="../">전체 목록</a></nav>
@@ -78,4 +79,6 @@ function step(i){pick(visible[(visible.indexOf(current)+i+visible.length)%visibl
 q('#prev').onclick=()=>step(-1);q('#next').onclick=()=>step(1);
 slider.oninput=zoom;window.addEventListener('resize',()=>pick(current));
 filter('');
-</script></body></html>
+</script><a href="../architectural-vectors/">Print scale &amp; CAD guide</a><aside class="trust"><strong>Maintained by kdata-works</strong><br>1-person or 1-studio unlimited project commercial license. Deliver composed work to clients. No attribution required. No redistribution of source assets. No standalone refund policy is published on these listings yet; ask in public GitHub Issues before buying.<br>
+<a href="https://github.com/Minjuuuun/tech-stack-inspector/issues">Public GitHub support</a> · <a href="https://github.com/Minjuuuun/tech-stack-inspector/commits/main/">Repository commits</a> · <a href="https://github.com/Minjuuuun/tech-stack-inspector/issues/new?title=vectors%20release%20interest">Request a release update</a><br>
+Follow a public issue for replies. Omit private URLs, files and contact details.<div data-updates="vectors"></div></aside><script defer src="../assets/waitlist.js"></script></body></html>

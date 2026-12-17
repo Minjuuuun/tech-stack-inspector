@@ -4,7 +4,8 @@
 <title>Kinetix | Release workspace</title>
 <meta name="description" content="Turn commits into release notes.">
 <link rel="icon" href="data:,">
-<style>body,html{margin:0;overflow-x:clip}</style><link rel="canonical" href="https://minjuuuun.github.io/tech-stack-inspector/templates/kinetix/"></head>
+<style>body,html{margin:0;overflow-x:clip}</style><link rel="canonical" href="https://minjuuuun.github.io/tech-stack-inspector/templates/kinetix/"><style>.trust{margin:44px auto 0;background:#e7f0fa;color:#13283b;padding:22px;font:16px/1.6 system-ui;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}.trust a{color:#004eaa;text-decoration:underline}.trust button,.rssbutton{cursor:pointer;font:inherit;background:#0054ba;color:white;padding:7px 12px;border:0;margin:4px}.trust input{max-width:100%;box-sizing:border-box}
+</style></head>
 <body><main class="kx"></main>
 <script>
 const demo={brand:"Kinetix",headline:"From commit\nto changelog.",intro:"Turn merged pull requests into release notes with AI. Edit the draft, flag breaking changes and publish in one place.",accent:"#ff5524",monthly:15,annual:144}
@@ -70,13 +71,13 @@ function artwork(){
  }
  return '<svg viewBox="0 0 620 540" aria-hidden="true">'+paths+'</svg>'
 }
-const shell=`<article><header><div class="word"></div><nav><button data-go=".log">Changelog</button><button data-go=".road">Roadmap</button><button data-go=".pricing">Pricing</button></nav><button data-go="input">Early access ↗</button></header>
-<div class="hero"><div><h1></h1><p class="intro"></p><form><input aria-label="Email address" required type="email" autocomplete="email" placeholder="you@studio.com"><button class="join">Join waitlist ↗</button></form><small role="status">Demo only. Saved in this browser.</small></div>
+const shell=`<article><header><div class="word"></div><nav><button data-go=".log">Changelog</button><button data-go=".road">Roadmap</button><button data-go=".pricing">Pricing</button></nav><button data-go=".road">View roadmap ↗</button></header>
+<div class="hero"><div><h1></h1><p class="intro"></p><small>Interactive preview · votes stay on this device.</small></div>
 <figure>${artwork()}<figcaption><span>01 / Merge</span><span>02 / Edit</span><span>03 / Ship</span></figcaption></figure></div>
 <section class="log"><aside><h2>Changelog</h2><div class="tabs" aria-label="Release type"></div></aside><div class="entries" aria-live="polite"></div></section>
 <section class="road"><aside><h2>Roadmap</h2><div class="tabs" aria-label="Project status"></div></aside><small class="hint">Votes stay on this device.</small><div class="ideas"></div></section>
 <section class="pricing"><aside><h2>Pricing</h2><div class="tabs" aria-label="Billing period"></div></aside><div class="plan"><h3>Solo</h3><p>One repository and public notes</p><strong>$0</strong></div><div class="plan"><h3>Studio</h3><p>Unlimited repositories, AI drafts and private reviews</p><strong aria-live="polite"></strong></div></section>
-<footer><span></span><button data-go="input">Join waitlist ↑</button></footer></article>`
+<footer><span></span><button data-go=".road">Roadmap ↑</button></footer></article>`
 function mount(root            ,props                     ){
  const p={...demo,...props}
  const q=(s       )=>root.querySelector             (s) 
@@ -90,19 +91,6 @@ function mount(root            ,props                     ){
   if(target.tagName==='INPUT')target.focus()
  })
  const key='kx:'+p.brand+':'
- const input=q('input')                    
- q('form').onsubmit=e=>{
-  e.preventDefault()
-  const email=input.value.trim().toLowerCase()
-  const notice=q('[role=status]')
-  try{
-   const list         =JSON.parse(localStorage.getItem(key+'waitlist')||'[]')
-   if(list.includes(email)){notice.textContent='Already on this browser’s list.';return}
-   localStorage.setItem(key+'waitlist',JSON.stringify([...list,email]))
-   notice.textContent='Saved locally. No email was sent.'
-   input.value=''
-  }catch{notice.textContent='Storage unavailable. Enable site storage and try again.'}
- }
  function tabs(section       ,options         ,render                     ){
   const group=q(section+' .tabs')
   group.replaceChildren()
@@ -148,4 +136,6 @@ function mount(root            ,props                     ){
 const site = document.querySelector(".kx")
 site.innerHTML = "<style>"+styleSheet+"</style>"+shell
 mount(site,demo)
-</script><footer style="text-align:center;padding:25px;font:16px system-ui"><a href="../">More previews</a>　<a href="https://kdataworks.gumroad.com/l/wgpyhm?utm_source=github_pages&amp;utm_medium=preview&amp;utm_campaign=kinetix">Kinetix code edition on Gumroad</a></footer></body></html>
+</script><footer style="text-align:center;padding:25px;font:16px system-ui"><a href="../">More previews</a>　<a href="https://kdataworks.gumroad.com/l/wgpyhm?utm_source=github_pages&amp;utm_medium=preview&amp;utm_campaign=kinetix">Kinetix code edition on Gumroad</a></footer><aside class="trust"><strong>Maintained by kdata-works</strong><br>Single-site commercial license. One published website for you or one client per license. Transfer the license with the finished site. No redistribution of source assets. No standalone refund policy is published on these listings yet; ask in public GitHub Issues before buying.<br>
+<a href="https://github.com/Minjuuuun/tech-stack-inspector/issues">Public GitHub support</a> · <a href="https://github.com/Minjuuuun/tech-stack-inspector/commits/main/">Repository commits</a> · <a href="https://github.com/Minjuuuun/tech-stack-inspector/issues/new?title=kinetix%20release%20interest">Request a release update</a><br>
+Follow a public issue for replies. Omit private URLs, files and contact details.<div data-updates="kinetix"></div></aside><script defer src="../assets/waitlist.js"></script></body></html>
