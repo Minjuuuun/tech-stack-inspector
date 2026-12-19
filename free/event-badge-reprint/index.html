@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>행사 명찰 한 장만 다시 출력하기 · 칸 계산기 무료</title><meta name="description" content="행사 당일 명찰 한 장만 재출력하는 방법. A4·Letter 용지에 명찰이 몇 칸 들어가는지 계산하고 재출력 체크리스트와 무료 시험 출력 PDF를 받아 가세요."><link rel="canonical" href="https://minjuuuun.github.io/tech-stack-inspector/free/event-badge-reprint/">
+<meta property="og:type" content="website"><meta property="og:title" content="행사 명찰 한 장만 다시 출력하기 · 칸 계산기 무료"><meta property="og:description" content="행사 당일 명찰 한 장만 재출력하는 방법. A4·Letter 용지에 명찰이 몇 칸 들어가는지 계산하고 재출력 체크리스트와 무료 시험 출력 PDF를 받아 가세요."><meta property="og:url" content="https://minjuuuun.github.io/tech-stack-inspector/free/event-badge-reprint/">
+<meta name="twitter:card" content="summary"><meta name="robots" content="index,follow"><style>body{font:16px/1.65 -apple-system,'Apple SD Gothic Neo','Noto Sans KR',Segoe UI,sans-serif;max-width:760px;margin:0 auto;padding:20px;color:#1c1c1e}
+h1{font-size:1.6rem;line-height:1.3}h2{font-size:1.2rem;margin-top:2rem}input,textarea,select,button{font:inherit;padding:8px;border:1px solid #bbb;border-radius:6px}
+textarea{width:100%;box-sizing:border-box;font-family:ui-monospace,Menlo,monospace;font-size:13px}button{background:#111;color:#fff;cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px;text-align:left}.note{background:#f6f6f7;padding:10px 14px;border-radius:8px;font-size:14px}
+.cta{display:block;margin:2rem 0;padding:16px;border:2px solid #111;border-radius:10px;text-decoration:none;color:#111}.cta b{font-size:1.1rem}
+.grid{display:grid;gap:4px}.cell{border:1px solid #888;padding:6px 0;text-align:center;font-size:13px;cursor:pointer;user-select:none}.cell.on{background:#111;color:#fff}
+.ok{color:#0a7a2f}.bad{color:#b3261e}footer{margin-top:3rem;font-size:13px;color:#666}label{display:block;margin:4px 0}</style></head><body><main><h1>행사 명찰 한 장만 다시 출력하기</h1><p class="note">행사 직전 늦게 온 발표자 한 명 때문에 명찰 한 장을 다시 뽑아야 할 때, 용지에서 어느 칸을 쓰고 몇 장이 들어가는지 먼저 확인하는 무료 계산기예요. 입력값은 이 브라우저 안에서만 계산되고 어디로도 전송되지 않아요.</p>
+<h2>1. 용지와 명찰 크기</h2>
+<label>용지 <select id="paper"><option value="210,297">A4 (210×297mm)</option><option value="215.9,279.4">Letter (215.9×279.4mm)</option></select></label>
+<label>명찰 가로(mm) <input id="w" type="number" value="90"></label>
+<label>명찰 세로(mm) <input id="h" type="number" value="55"></label>
+<label>용지 바깥 여백(mm) <input id="m" type="number" value="10"></label>
+<label>칸 사이 간격(mm) <input id="g" type="number" value="0"></label>
+<p><button id="calc">계산</button></p>
+<p id="res"></p>
+<h2>2. 다시 뽑을 칸 고르기</h2>
+<p>눌러서 선택한 칸 번호가 "이번에 쓸 칸"이에요. 이미 뽑은 명찰이 붙어 있는 용지를 다시 넣을 때는 남은 칸에만 인쇄하세요.</p>
+<div id="cells" class="grid"></div><p id="pick"></p>
+<h2>3. 다시 출력 전 체크리스트</h2>
+<ul><li>프린터 설정이 "실제 크기(100%)"인지 확인 (페이지 맞춤 끄기)</li><li>빈 종이에 먼저 한 번 뽑아 50mm 눈금 길이를 자로 재기</li><li>이름 철자, 소속, 직함을 행사 명단과 한 번 더 대조</li><li>고친 명찰 파일 이름에 날짜·시간을 붙여 예전 파일과 섞이지 않게 하기</li><li>타공·고리 위치가 뽑은 칸과 맞는지 확인</li></ul>
+<h2>무료 견본 파일</h2>
+<p><a href="https://minjuuuun.github.io/tech-stack-inspector/samples/event_sample.zip">시험 출력용 PDF (A4·Letter) 내려받기</a> — 가상 자료예요. 실제 행사 명단이 아니에요.</p>
+<a class="cta" href="https://kdataworks.gumroad.com/l/ydjtnl"><b>유료판: 행사 당일 명찰 한 장 재출력 (Gumroad)</b><br>명단에서 한 명만 골라 다시 뽑는 도구예요. 무료 견본과 달리 QR·로고·타공 용지는 지원하지 않고, A4·Letter 일반 용지용이에요. 구매 전 상품 페이지의 설명을 꼭 확인하세요.</a></main>
+<footer>Kdata Works · <a href="../../">Stack Inspector</a></footer><script>const $=i=>document.getElementById(i);let sel=null;
+function calc(){const [pw,ph]=$('paper').value.split(',').map(Number);const w=+$('w').value,h=+$('h').value,m=+$('m').value,g=+$('g').value;
+if(!(w>0&&h>0)){$('res').textContent='크기를 입력하세요.';return}
+const cols=Math.max(0,Math.floor((pw-2*m+g)/(w+g))),rows=Math.max(0,Math.floor((ph-2*m+g)/(h+g)));
+$('res').innerHTML='한 장에 <b>'+cols+' × '+rows+' = '+(cols*rows)+'칸</b>이 들어가요.'+(cols*rows==0?' 크기나 여백을 줄여 보세요.':'');
+const c=$('cells');c.innerHTML='';c.style.gridTemplateColumns='repeat('+Math.max(cols,1)+',1fr)';sel=null;$('pick').textContent='';
+for(let i=1;i<=cols*rows;i++){const d=document.createElement('div');d.className='cell';d.textContent=i;d.onclick=()=>{[...c.children].forEach(x=>x.classList.remove('on'));d.classList.add('on');
+const r=Math.floor((i-1)/cols)+1,k=(i-1)%cols+1;$('pick').textContent='선택: '+i+'번 칸 (위에서 '+r+'째 줄, 왼쪽에서 '+k+'째). 프린터 테스트 후 이 칸에만 출력하세요.'};c.appendChild(d)}}
+$('calc').onclick=calc;calc();</script></body></html>
