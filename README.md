@@ -13,4 +13,6 @@ Paste a list of domains, get ready-to-run JSON for an Apify tech-stack scan, and
 - Technology: https://minjuuuun.github.io/tech-stack-inspector/stack/next-js/?utm_source=github&utm_medium=readme&utm_campaign=g2i118
 - Industry: https://minjuuuun.github.io/tech-stack-inspector/industry/b2b-saas/?utm_source=github&utm_medium=readme&utm_campaign=g2i118
 
+- Free tools: https://minjuuuun.github.io/tech-stack-inspector/free/event-badge-reprint/ · https://minjuuuun.github.io/tech-stack-inspector/free/japan-offline-travel-checklist/ · https://minjuuuun.github.io/tech-stack-inspector/free/shopify-ads-csv-check/
+
 Apify runs may incur fees. Some links on the site are commission links.
