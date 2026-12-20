@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PayPal Fee Calculator (Free): What You Receive After PayPal Fees</title><meta name="description" content="Free PayPal fee calculator: see what you keep after PayPal checkout fees, or find the price to charge for a target take-home. Editable rates, runs in your browser."><link rel="canonical" href="https://minjuuuun.github.io/tech-stack-inspector/free/paypal-fee-calculator/"><meta property="og:type" content="website"><meta property="og:title" content="PayPal Fee Calculator (Free): What You Receive After PayPal Fees"><meta property="og:description" content="Free PayPal fee calculator: see what you keep after PayPal checkout fees, or find the price to charge for a target take-home. Editable rates, runs in your browser."><meta property="og:url" content="https://minjuuuun.github.io/tech-stack-inspector/free/paypal-fee-calculator/"><meta name="robots" content="index,follow"><style>body{font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;max-width:780px;margin:0 auto;padding:20px;color:#1c1c1e}h1{font-size:1.6rem;line-height:1.3}h2{font-size:1.2rem;margin-top:2rem}
+input,select,textarea,button{font:inherit;padding:8px;border:1px solid #bbb;border-radius:6px;box-sizing:border-box}label{display:block;margin:6px 0}label input,label select{width:170px}textarea{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+button{background:#111;color:#fff;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}td,th{border:1px solid #ddd;padding:6px;text-align:left}
+.note{background:#f6f6f7;padding:10px 14px;border-radius:8px;font-size:14px}.big{font-size:1.4rem;font-weight:700}.cta{display:block;margin:2rem 0;padding:16px;border:2px solid #111;border-radius:10px;text-decoration:none;color:#111}footer{margin-top:3rem;font-size:13px;color:#666}.bad{color:#b3261e}</style></head><body><main><h1>PayPal Fee Calculator</h1><p class="note">Type a sale price and see what you actually keep after platform and payment fees, or type the take-home you want and get the price to charge. Works for Etsy, Gumroad, Stripe, PayPal, Shopify, eBay and Amazon presets, all editable.</p>
+<h2>1. Rates</h2><label>Platform <select id="pf"></select></label>
+<label>Fee % <input id="pct" type="number" step="0.01"></label>
+<label>Fixed fee per sale ($) <input id="fx" type="number" step="0.01"></label>
+<label>Ads / affiliate % of price <input id="ads" type="number" step="0.01" value="0"></label>
+<label>Your cost per item ($) <input id="cogs" type="number" step="0.01" value="0"></label>
+<label>Shipping you pay ($) <input id="ship" type="number" step="0.01" value="0"></label>
+<label>Other cost per sale ($) <input id="oth" type="number" step="0.01" value="0"></label><p id="pn" class="note"></p>
+<h2>2. Price → what you keep</h2><label>Sale price ($) <input id="price" type="number" step="0.01" value="29"></label>
+<p id="o1" class="big"></p><p id="o1b"></p>
+<h2>3. Target take-home → price to charge</h2><label>I want to keep ($) <input id="tg" type="number" step="0.01" value="20"></label>
+<p id="o2" class="big"></p>
+<a class="cta" href="https://kdataworks.gumroad.com/l/dvhxvx?utm_source=ghpages&utm_medium=calc&utm_campaign=paypal-fee-calculator"><b>Full offline version: Seller Fee Calculator Pro ($9, Gumroad)</b><br>Adds side-by-side comparison of all 7 platforms, batch price-list calculator (paste CSV, get net per row, export), and saved custom fee profiles. One HTML file, works offline, no subscription. The free page above stays free.</a>
+<p class="note">Preset rates are typical published US rates and change often. Check your own plan's current fee page and edit the numbers. Not tax or financial advice. Calculated in your browser; nothing is sent anywhere.</p></main><footer>Kdata Works · <a href="../../">Stack Inspector</a> · <a href="../">Free tools</a> · <a href="../marketplace-fee-calculator/">All platforms</a></footer><script>const PRESETS={
+"Etsy (US)":{pct:9.5,fixed:0.45,note:"6.5% transaction + 3% processing + $0.25 + $0.20 listing"},
+"Gumroad (direct sale)":{pct:12.9,fixed:0.80,note:"10% + $0.50 platform fee + 2.9% + $0.30 processing"},
+"Stripe (US card)":{pct:2.9,fixed:0.30,note:"2.9% + $0.30"},
+"PayPal checkout (US)":{pct:3.49,fixed:0.49,note:"3.49% + $0.49"},
+"Shopify + Shopify Payments":{pct:2.9,fixed:0.30,note:"card rate on Basic plan, excludes monthly plan"},
+"eBay (most categories)":{pct:13.25,fixed:0.30,note:"approx. final value fee + per-order fee"},
+"Amazon FBM (referral)":{pct:15,fixed:0,note:"typical 15% referral, excludes monthly seller fee"},
+"Custom":{pct:0,fixed:0,note:"type your own rates"}};
+function net(p){ // p: price, pct, fixed, ads(%), cogs, ship(you pay), other
+ const fee=p.price*(p.pct+(p.ads||0))/100+p.fixed;
+ const n=p.price-fee-(p.cogs||0)-(p.ship||0)-(p.other||0);
+ return {fee:fee,net:n,margin:p.price>0?n/p.price*100:0};}
+function priceFor(t){ // t: target net, pct, fixed, ads, cogs, ship, other
+ const d=1-(t.pct+(t.ads||0))/100; if(d<=0)return NaN;
+ return (t.target+t.fixed+(t.cogs||0)+(t.ship||0)+(t.other||0))/d;}
+const $=i=>document.getElementById(i);
+const pf=$('pf');Object.keys(PRESETS).forEach(k=>{const o=document.createElement('option');o.textContent=k;pf.appendChild(o)});
+function load(){const p=PRESETS[pf.value];$('pct').value=p.pct;$('fx').value=p.fixed;$('pn').textContent=p.note;}
+pf.onchange=()=>{load();run&&run()};
+function P(){return {pct:+$('pct').value,fixed:+$('fx').value,ads:+$('ads').value,cogs:+$('cogs').value,ship:+$('ship').value,other:+$('oth').value}}
+const m=x=>(x<0?'-':'')+'$'+Math.abs(x).toFixed(2);
+function run(){const p=P();p.price=+$('price').value;const r=net(p);
+$('o1').textContent='You keep '+m(r.net)+' ('+r.margin.toFixed(1)+'%)';$('o1b').textContent='Fees: '+m(r.fee)+' · costs: '+m((p.cogs||0)+(p.ship||0)+(p.other||0));
+const t=p;t.target=+$('tg').value;const x=priceFor(t);$('o2').textContent=isFinite(x)&&x>0?'Charge '+m(Math.ceil(x*100)/100):'Fees are 100% or more, nothing to solve';}
+document.querySelectorAll('input').forEach(i=>i.oninput=run);pf.value='PayPal checkout (US)';load();run();</script></body></html>
